@@ -1,0 +1,24 @@
+openapi: 3.0.3
+info: { title: Multi-Tenant Orders API (mock), version: 0.1.0 }
+paths:
+  /orders:
+    get:
+      summary: List the tenant's orders
+      parameters:
+        - { name: x-tenant-id, in: header, required: true, schema: { type: string } }
+      responses: { '200': { description: List of orders }, '400': { description: Missing tenant } }
+    post:
+      summary: Create an order for the tenant
+      parameters:
+        - { name: x-tenant-id, in: header, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [customer, totalCents]
+              properties:
+                customer: { type: string }
+                totalCents: { type: integer, minimum: 0 }
+      responses: { '201': { description: Order created } }
