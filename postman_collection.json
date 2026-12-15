@@ -1,0 +1,7 @@
+{
+  "info": { "name": "Multi-Tenant Orders API (mock)", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "item": [
+    { "name": "List orders", "request": { "method": "GET", "header": [{ "key": "x-tenant-id", "value": "tenant-a" }], "url": { "raw": "http://localhost:3000/orders" } } },
+    { "name": "Create order", "request": { "method": "POST", "header": [{ "key": "x-tenant-id", "value": "tenant-a" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"customer\":\"Mock Customer\",\"totalCents\":19990}" }, "url": { "raw": "http://localhost:3000/orders" } } }
+  ]
+}
